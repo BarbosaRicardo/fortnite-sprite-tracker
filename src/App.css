@@ -1,0 +1,285 @@
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d14;
+  --surface: #16161f;
+  --surface2: #1e1e2c;
+  --border: #2a2a3d;
+  --accent: #00cfff;
+  --accent2: #ff6b35;
+  --text: #e8e8f0;
+  --text-muted: #7070a0;
+  --collected-bg: #0a1a0a;
+  --collected-border: #1a4d1a;
+
+  --rarity-common: #8c8c8c;
+  --rarity-uncommon: #30d95a;
+  --rarity-rare: #4d9fff;
+  --rarity-epic: #b44dff;
+  --rarity-legendary: #ffaa00;
+  --rarity-mythic: #f0e040;
+  --rarity-icon: #54d4ff;
+  --rarity-slurp: #1dd6d6;
+  --rarity-lava: #cf4520;
+  --rarity-frozen: #a0d8ef;
+  --rarity-star-wars: #ffe81f;
+  --rarity-gaming-legends: #22ff88;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.app-header {
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a0d2e 100%);
+  border-bottom: 2px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 0 24px rgba(0, 207, 255, 0.15);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(0, 207, 255, 0.5);
+  white-space: nowrap;
+}
+
+.title-sprite { color: var(--accent2); }
+
+.progress-block { flex: 1; min-width: 200px; }
+
+.progress-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.03em;
+}
+
+.progress-bar-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* ── Controls ── */
+.controls {
+  max-width: 1400px;
+  margin: 1.25rem auto 0;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tabs { display: flex; gap: 0.5rem; }
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tab:hover { border-color: var(--accent); color: var(--text); }
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.tab-count {
+  background: rgba(0,0,0,0.25);
+  padding: 0.1rem 0.45rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+}
+
+.tab.active .tab-count { background: rgba(0,0,0,0.3); }
+
+.search-input {
+  margin-left: auto;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+
+/* ── Grid ── */
+.grid-area {
+  max-width: 1400px;
+  margin: 1.25rem auto 2rem;
+  padding: 0 1.5rem;
+}
+
+.sprite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.state-msg {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 4rem 1rem;
+  font-size: 1rem;
+}
+
+/* ── Sprite Card ── */
+.sprite-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.sprite-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 207, 255, 0.18);
+  border-color: var(--accent);
+}
+
+.sprite-card.collected {
+  background: var(--collected-bg);
+  border-color: var(--collected-border);
+  opacity: 0.8;
+}
+
+.sprite-card.collected:hover {
+  border-color: #ff4444;
+  box-shadow: 0 8px 24px rgba(255, 68, 68, 0.2);
+}
+
+.sprite-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #0d0d1a, #1a0d2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sprite-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.sprite-placeholder {
+  font-size: 2.5rem;
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+.sprite-check {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 1.1rem;
+  color: #44ff88;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(68, 255, 136, 0.6);
+}
+
+.sprite-info { padding: 0.6rem 0.75rem 0.75rem; }
+
+.sprite-name {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+  min-height: 2.1em;
+}
+
+.sprite-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.type-tag {
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* rarity tag colors */
+.rarity-tag.rarity-common    { background: #2a2a2a; color: var(--rarity-common); border: 1px solid var(--rarity-common); }
+.rarity-tag.rarity-uncommon  { background: #0a1f10; color: var(--rarity-uncommon); border: 1px solid var(--rarity-uncommon); }
+.rarity-tag.rarity-rare      { background: #0a1020; color: var(--rarity-rare); border: 1px solid var(--rarity-rare); }
+.rarity-tag.rarity-epic      { background: #18082a; color: var(--rarity-epic); border: 1px solid var(--rarity-epic); }
+.rarity-tag.rarity-legendary { background: #1f1200; color: var(--rarity-legendary); border: 1px solid var(--rarity-legendary); }
+.rarity-tag.rarity-mythic    { background: #1f1c00; color: var(--rarity-mythic); border: 1px solid var(--rarity-mythic); }
+.rarity-tag.rarity-icon-series   { background: #0a1e24; color: var(--rarity-icon); border: 1px solid var(--rarity-icon); }
+.rarity-tag.rarity-slurp-series  { background: #05191a; color: var(--rarity-slurp); border: 1px solid var(--rarity-slurp); }
+.rarity-tag.rarity-lava-series   { background: #1a0a05; color: var(--rarity-lava); border: 1px solid var(--rarity-lava); }
+.rarity-tag.rarity-frozen-series { background: #0a1520; color: var(--rarity-frozen); border: 1px solid var(--rarity-frozen); }
+.rarity-tag.rarity-star-wars-series      { background: #1a1600; color: var(--rarity-star-wars); border: 1px solid var(--rarity-star-wars); }
+.rarity-tag.rarity-gaming-legends-series { background: #001a0e; color: var(--rarity-gaming-legends); border: 1px solid var(--rarity-gaming-legends); }
+
+/* card border glow by rarity */
+.sprite-card.rarity-legendary:hover { border-color: var(--rarity-legendary); box-shadow: 0 8px 24px rgba(255, 170, 0, 0.25); }
+.sprite-card.rarity-epic:hover      { border-color: var(--rarity-epic); box-shadow: 0 8px 24px rgba(180, 77, 255, 0.25); }
+.sprite-card.rarity-rare:hover      { border-color: var(--rarity-rare); box-shadow: 0 8px 24px rgba(77, 159, 255, 0.25); }
+.sprite-card.rarity-uncommon:hover  { border-color: var(--rarity-uncommon); box-shadow: 0 8px 24px rgba(48, 217, 90, 0.25); }
